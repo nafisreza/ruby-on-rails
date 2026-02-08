@@ -204,36 +204,53 @@ puts 4.even?                 # true
 puts -5.abs                  # 5
 puts 3.14.round              # 3
 
-puts "\n=== YOUR TURN: EXERCISES ==="
-puts "Now it's time to practice!"
-puts "Uncomment the exercises below and solve them:"
+# puts "\n=== YOUR TURN: EXERCISES ==="
+# puts "Now it's time to practice!"
+# puts "Uncomment the exercises below and solve them:"
 
 # Exercise 1: Create a method that takes two numbers and returns their average
-# def average(a, b)
-#   # Your code here
-# end
-# puts average(10, 20)  # Should print 15
+def average(a, b)
+  # Your code here
+  (a+b) / 2.0
+end
+puts average(10, 20)  # Should print 15
 
 # Exercise 2: Create a method that checks if a string is a palindrome
-# def palindrome?(word)
-#   # Your code here (hint: use .reverse)
-# end
-# puts palindrome?("racecar")  # Should print true
-# puts palindrome?("hello")    # Should print false
+def palindrome?(word)
+  if word == word.reverse
+    true
+  else
+    false
+  end
+end
+puts palindrome?("racecar")  # Should print true
+puts palindrome?("hello")    # Should print false
 
 # Exercise 3: Create a method that converts Fahrenheit to Celsius
 # Formula: (F - 32) * 5/9
-# def fahrenheit_to_celsius(f)
-#   # Your code here
-# end
-# puts fahrenheit_to_celsius(32)   # Should print 0
-# puts fahrenheit_to_celsius(212)  # Should print 100
+def fahrenheit_to_celsius(f)
+  c = (f - 32) * 5.0 / 9.0
+end
+puts fahrenheit_to_celsius(32)   # Should print 0
+puts fahrenheit_to_celsius(212)  # Should print 100
 
 # Exercise 4: FizzBuzz! Print numbers 1-30, but:
 # - Print "Fizz" if divisible by 3
 # - Print "Buzz" if divisible by 5
 # - Print "FizzBuzz" if divisible by both
 # Hint: Use a loop and % (modulo) operator
+
+(1..30).each do |i|
+  if i % 3 == 0 && i % 5 == 0
+    puts "Fizzbuzz"
+  elsif i % 3 == 0
+    puts "Fizz"
+  elsif i % 5 == 0
+    puts "Buzz"
+  else
+    puts i
+  end
+end
 
 puts "\n=== END OF LESSON 1 ==="
 puts "Run this file: ruby lesson_01_ruby_basics.rb"
